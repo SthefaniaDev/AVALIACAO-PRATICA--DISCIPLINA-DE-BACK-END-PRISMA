@@ -1,0 +1,34 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model Cliente {
+  id     String  @id @default(uuid())
+  nome   String 
+  email  String?
+
+  pedidos Pedido[]
+}
+
+model Produto {
+  id     String  @id @default(uuid())
+  nome   String 
+  preco  Float
+
+  pedidos Pedido[] 
+}
+
+model Pedido {
+  id        String   @id @default(uuid())
+  clienteId String
+  valorTotal Float
+
+  cliente  Cliente  @relation(fields: [clienteId], references: [id])
+  produtos Produto[] 
+}
